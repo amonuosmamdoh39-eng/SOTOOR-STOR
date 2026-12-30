@@ -1,0 +1,21 @@
+{
+  "name": "سُطور | متجر الروايات والكتب",
+  "short_name": "سُطور",
+  "description": "اكتشف حكايتك القادمة مع سُطور",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F3EA",
+  "theme_color": "#4B2E23",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

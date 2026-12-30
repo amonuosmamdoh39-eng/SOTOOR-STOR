@@ -1,0 +1,245 @@
+ 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>إدارة متجر سُطور</title>
+
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="stylesheet" href="admin.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+
+        <img src="assets/logo.webp" alt="سُطور">
+
+        <span class="login-label">منطقة الإدارة الخاصة</span>
+        <h1>مرحبًا بك في سُطور</h1>
+        <p>سجّل الدخول لإدارة متجرك.</p>
+
+        <form id="loginForm">
+
+          <label for="adminEmail">البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" placeholder="أدخل بريد المالك" autocomplete="username" required>
+
+          <label for="adminPassword">كلمة المرور</label>
+          <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+
+          <button type="submit" id="loginButton">تسجيل الدخول</button>
+          <p id="loginMessage" role="alert"></p>
+
+        </form>
+
+        <a href="index.html" class="back-link">العودة إلى المتجر</a>
+
+      </div>
+    </section>
+
+    <section id="dashboardScreen" class="dashboard-screen" hidden>
+
+      <aside class="sidebar">
+
+        <div class="sidebar-brand">
+          <img src="assets/logo.webp" alt="سُطور">
+          <div>
+            <h2>سُطور</h2>
+            <span>لوحة الإدارة</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav">
+          <button class="nav-item active" data-page="overview"><span>▦</span> الرئيسية</button>
+          <button class="nav-item" data-page="books"><span>▤</span> إدارة الكتب</button>
+          <button class="nav-item" data-page="categories"><span>▧</span> التصنيفات</button>
+          <button class="nav-item" data-page="orders"><span>▣</span> الطلبات</button>
+          <button class="nav-item" data-page="settings"><span>⚙</span> إعدادات المتجر</button>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">تسجيل الخروج</button>
+
+      </aside>
+
+      <main class="admin-main">
+
+        <header class="admin-header">
+          <div>
+            <span>لوحة التحكم</span>
+            <h1 id="pageTitle">الرئيسية</h1>
+          </div>
+
+          <a href="index.html" target="_blank" rel="noopener">عرض المتجر ↗</a>
+        </header>
+
+        <div id="adminMessage" role="status"></div>
+
+        <section class="admin-page active" id="page-overview">
+
+          <div class="welcome-panel">
+            <span>أهلًا بك في إدارة سُطور</span>
+            <h2>إدارة متجرك أصبحت أسهل.</h2>
+            <p>تحكم في الكتب والتصنيفات والطلبات من مكان واحد.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>إجمالي الكتب</span>
+              <strong id="totalBooks">0</strong>
+            </div>
+
+            <div class="stat-card">
+              <span>الكتب المتوفرة</span>
+              <strong id="availableBooks">0</strong>
+            </div>
+
+            <div class="stat-card">
+              <span>الطلبات</span>
+              <strong id="totalOrders">0</strong>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="admin-page" id="page-books">
+
+          <div class="page-toolbar">
+            <h2>إدارة الكتب</h2>
+            <button id="showBookFormButton">+ إضافة كتاب</button>
+          </div>
+
+          <form id="bookForm" class="admin-form" hidden>
+
+            <h3 id="bookFormTitle">إضافة كتاب جديد</h3>
+
+            <input type="hidden" id="bookId">
+
+            <label for="bookTitle">اسم الكتاب</label>
+            <input id="bookTitle" required>
+
+            <label for="bookAuthor">المؤلف</label>
+            <input id="bookAuthor">
+
+            <label for="bookDescription">وصف الكتاب</label>
+            <textarea id="bookDescription"></textarea>
+
+            <label for="bookPrice">السعر بالجنيه</label>
+            <input id="bookPrice" type="number" min="0" step="0.01" required>
+
+            <label for="bookCategory">التصنيف</label>
+            <select id="bookCategory"></select>
+
+            <!-- اختيار صورة الغلاف من الجهاز -->
+            <label for="bookCoverFile">صورة غلاف الكتاب</label>
+
+            <div class="book-image-picker">
+
+              <input
+                type="file"
+                id="bookCoverFile"
+                accept="image/*"
+                hidden
+              >
+
+              <button type="button" id="chooseBookCoverButton">
+                <span>＋</span>
+                Choose Image
+              </button>
+
+              <p id="bookCoverStatus">لم يتم اختيار صورة بعد</p>
+
+              <div id="bookCoverPreviewContainer" hidden>
+                <img
+                  id="bookCoverPreview"
+                  alt="معاينة غلاف الكتاب"
+                >
+              </div>
+
+            </div>
+
+            <!-- يحتفظ برابط الصورة بعد رفعها -->
+            <input type="hidden" id="bookCover">
+
+            <label class="checkbox-label">
+              <input id="bookAvailable" type="checkbox" checked>
+              الكتاب متوفر
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" id="saveBookButton">حفظ الكتاب</button>
+              <button type="button" id="cancelBookFormButton">إلغاء</button>
+            </div>
+
+          </form>
+
+          <div id="booksTableContainer"></div>
+
+        </section>
+
+        <section class="admin-page" id="page-categories">
+
+          <h2>إدارة التصنيفات</h2>
+
+          <form id="categoryForm" class="admin-form">
+            <label for="categoryName">اسم التصنيف</label>
+            <input id="categoryName" placeholder="مثال: روايات رومانسية" required>
+            <button type="submit">إضافة التصنيف</button>
+          </form>
+
+          <div id="categoriesListAdmin"></div>
+
+        </section>
+
+        <section class="admin-page" id="page-orders">
+          <h2>طلبات العملاء</h2>
+          <div id="ordersContainer"></div>
+        </section>
+
+        <section class="admin-page" id="page-settings">
+
+          <h2>إعدادات المتجر</h2>
+
+          <form id="settingsForm" class="admin-form">
+
+            <label for="settingStoreName">اسم المتجر</label>
+            <input id="settingStoreName" required>
+
+            <label for="settingWhatsapp">رقم واتساب الطلبات</label>
+            <input id="settingWhatsapp" required>
+
+            <label for="settingVodafone">رقم فودافون كاش</label>
+            <input id="settingVodafone" required>
+
+            <label for="settingFacebook">رابط فيسبوك</label>
+            <input id="settingFacebook" type="url">
+
+            <label for="settingChannel">رابط قناة واتساب</label>
+            <input id="settingChannel" type="url">
+
+            <button type="submit">حفظ الإعدادات</button>
+
+          </form>
+
+        </section>
+
+      </main>
+
+    </section>
+
+  </div>
+
+</body>
+</html>

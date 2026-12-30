@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>سُطور | حيث تبدأ حكايتك القادمة</title>
+  <meta name="description" content="اكتشف عالمًا من الروايات والكتب مع متجر سُطور.">
+  <meta name="theme-color" content="#171411">
+
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="apple-touch-icon" href="assets/logo.webp">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a href="index.html" class="brand">
+        <img src="assets/logo.webp" alt="شعار سُطور">
+        <span>سُطور</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#home">الرئيسية</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="#books">الروايات والكتب</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+        ☰
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <span class="hero-label">
+        ✦ عالم من الحكايات بين يديك ✦
+      </span>
+
+      <h1>
+        لكل كتاب حكاية،
+        <br>
+        ولكل حكاية
+        <span class="hero-highlight">سُطور.</span>
+      </h1>
+
+      <p>
+        اكتشف رواياتك المفضلة، وعِش عوالم جديدة
+        بين صفحات الكتب التي اخترناها لك بعناية.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#books" class="primary-button">
+          اكتشف الكتب
+          <span>←</span>
+        </a>
+
+        <a href="#categories" class="hero-secondary-button">
+          استكشف التصنيفات
+        </a>
+      </div>
+
+      <div class="hero-note">
+        <span></span>
+        حكايتك القادمة تبدأ من هنا
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-image-circle"></div>
+
+      <div class="hero-logo-frame">
+        <img src="assets/logo.webp" alt="شعار سُطور">
+      </div>
+
+      <div class="hero-floating-card">
+        <span>📖</span>
+        <div>
+          <strong>سُطور</strong>
+          <small>حيث تبدأ الحكاية</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <span>اكتشف عالمك</span>
+          <h2>تصفّح التصنيفات</h2>
+        </div>
+
+        <div class="categories-list" id="categoriesList">
+          <p>سيتم تحميل التصنيفات قريبًا.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="books-section" id="books">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>اختيارات سُطور</span>
+          <h2>الروايات والكتب</h2>
+          <p>اختر كتابك القادم وابدأ حكاية جديدة.</p>
+        </div>
+
+        <div class="books-toolbar">
+          <input
+            type="search"
+            id="bookSearch"
+            placeholder="ابحث عن كتاب أو رواية..."
+            aria-label="ابحث عن كتاب"
+          >
+
+          <select id="categoryFilter" aria-label="تصفية حسب التصنيف">
+            <option value="">كل التصنيفات</option>
+          </select>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+          <p>سيتم عرض الكتب هنا قريبًا.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-content">
+        <span>نحن هنا لمساعدتك</span>
+        <h2>هل تحتاج إلى مساعدة؟</h2>
+        <p>تواصل معنا للاستفسار عن الكتب والطلبات.</p>
+
+        <a
+          href="https://wa.me/201225565753"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-button"
+        >
+          تواصل عبر واتساب
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-brand">
+        <img src="assets/logo.webp" alt="شعار سُطور">
+        <h2>سُطور</h2>
+        <p>حيث تبدأ حكايتك القادمة.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.facebook.com/share/1EDm2FEuvs/"
+           target="_blank" rel="noopener noreferrer">
+          فيسبوك
+        </a>
+
+        <a href="https://whatsapp.com/channel/0029Vb7vEd6GOj9jnv99gF0a"
+           target="_blank" rel="noopener noreferrer">
+          قناة واتساب
+        </a>
+
+        <a href="https://wa.me/201225565753"
+           target="_blank" rel="noopener noreferrer">
+          الدعم والطلبات
+        </a>
+      </div>
+
+      <p class="copyright">
+        جميع الحقوق محفوظة © سُطور
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
